@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amber & Ash — Sensory Memory & Gifting Rituals</title>
+  <meta name="description" content="Amber & Ash is a premium e-commerce brand for handcrafted candles and soaps, blending sensory memory and mindfulness. Perfect curated gifts of calm.">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Desktop Backdrop Context (White/Ice Blue Aesthetic) -->
+  <div class="desktop-bg">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+  </div>
+
+  <!-- Mobile Frame Chassis wrapper (only visible on larger desktop screens) -->
+  <div class="phone-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-status-bar">
+      <span class="status-time">9:41</span>
+      <div class="status-icons">
+        <svg class="status-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.22 19.58 10.57 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg>
+        <svg class="status-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L12 15v5c0 .55.45 1 1 1s1-.45 1-1v-1.07z"/></svg>
+        <svg class="status-icon" viewBox="0 0 24 24" style="transform: rotate(90deg);"><path fill="currentColor" d="M17 5H3a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1zm3 9h1.5a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5H20v4z"/></svg>
+      </div>
+    </div>
+
+    <!-- The actual viewport of the App -->
+    <div class="app-container">
+
+      <!-- App Header Overlay (High contrast for light theme over hero) -->
+      <header class="app-header">
+        <div class="logo">
+          <img src="ChatGPT Image Jun 3, 2026, 04_54_07 AM.png" alt="Amber & Ash Logo" class="logo-img">
+        </div>
+        <button class="cart-btn" id="cartToggleBtn" aria-label="Open Shopping Cart">
+          <img src="grocery-cart.png" alt="Cart" class="cart-icon-img">
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </header>
+
+      <!-- Screens slider wrapper -->
+      <main class="screens-wrapper">
+
+        <!-- SECTION 1: HOME -->
+        <section class="screen-view active" id="homeView">
+          <div class="hero-section">
+            <div class="hero-slideshow" id="heroSlideshow">
+              <img src="homepage/0f46de646f65112dff814f75ce273dd7.jpg" class="slide active" alt="Amber & Ash Scented Candle 1">
+              <img src="homepage/5f3ba0ff59dc93bbd90584a3d71e9d6d.jpg" class="slide" alt="Amber & Ash Scented Candle 2">
+              <img src="homepage/7f5ec650099ad41eb8b0922543fe09f8.jpg" class="slide" alt="Amber & Ash Scented Candle 3">
+              <img src="homepage/b4887a591042827d82abd35f0fd28e76.jpg" class="slide" alt="Amber & Ash Scented Candle 4">
+            </div>
+            <!-- Bottom fade overlay -->
+            <div class="hero-gradient-overlay"></div>
+          </div>
+
+          <div class="brand-details-container">
+            <h1 class="brand-tagline">We don’t just design.<br><span class="accent-font">We inspire.</span></h1>
+            <div class="brand-divider"></div>
+            <p class="brand-description">
+              <span class="brand-name-inline">Amber & Ash</span> is born at the intersection of sensory memory and artistic mindfulness. Every curation is a vessel for reflection—crafted not merely to fill a space with scent, but to serve as a quiet companion to your deepest thoughts, creative writing, and daily manifestations.
+            </p>
+          </div>
+
+          <!-- Brand Gifting Details Section (Perfect gift for loved ones) -->
+          <div class="gifting-section">
+            <h2 class="gifting-title">A Curated Gift of Calm</h2>
+            <div class="gifting-divider"></div>
+            <p class="gifting-description">
+              Why is Amber & Ash the perfect gift for your loved ones? Scent has the unique power to trigger memories and soothe the mind. Gifting a handcrafted candle or soap is offering a ritual of peace, a moment to pause, and a beautiful sensory experience. 
+            </p>
+            <div class="gifting-image-container">
+              <img src="gilting.jpg" alt="Amber & Ash Gifting Rituals" class="gifting-image">
+            </div>
+            <p class="gifting-detail-text">
+              Every package is artfully wrapped in eco-conscious premium boxes, ready to touch the hearts of those you love.
+            </p>
+          </div>
+        </section>
+
+        <section class="screen-view" id="candlesView">
+          <!-- Background base color/gradient layer -->
+          <div class="purple-gradient-bg" id="candleShowcaseBg"></div>
+          
+          <!-- Dual Background Image Layers for Cross-Fade -->
+          <img src="ChatGPT Image Jun 3, 2026, 08_50_00 AM.png" class="showcase-bg-image active" id="candleBgImg1" alt="Fruits backdrop">
+          
+          <!-- Background Text for active product -->
+          <div class="candle-bg-text" id="candleBgText"></div>
+
+          <div class="purple-showcase" id="candleShowcase">
+            <!-- Sliding Product Carousel Viewport -->
+            <div class="candle-carousel-viewport">
+              <div class="candle-carousel-track" id="candleCarouselTrack">
+                <!-- Slide 0: Rainbow Drift -->
+                <div class="candle-slide active-slide" id="candleSlide0">
+                  <div class="product-showcase-container">
+                    <img src="product2.png" alt="Rainbow Drift" class="floating-product-img">
+                    <div class="product-shadow-glow" style="background: radial-gradient(circle, rgba(233, 183, 206, 0.4) 0%, rgba(0,0,0,0) 70%)"></div>
+                  </div>
+                </div>
+                <!-- Slide 1: Golden Sandalwood -->
+                <div class="candle-slide next-slide" id="candleSlide1">
+                  <div class="product-showcase-container">
+                    <img src="product6.jpg" alt="Golden Sandalwood" class="floating-product-img">
+                    <div class="product-shadow-glow" style="background: radial-gradient(circle, rgba(163, 112, 76, 0.35) 0%, rgba(0,0,0,0) 70%)"></div>
+                  </div>
+                </div>
+                <!-- Slide 2: Moon Petals -->
+                <div class="candle-slide" id="candleSlide2">
+                  <div class="product-showcase-container">
+                    <img src="product3.png" alt="Moon Petals" class="floating-product-img">
+                    <div class="product-shadow-glow" style="background: radial-gradient(circle, rgba(255, 239, 193, 0.35) 0%, rgba(0,0,0,0) 70%)"></div>
+                  </div>
+                </div>
+                <!-- Slide 3: Forest Rose -->
+                <div class="candle-slide" id="candleSlide3">
+                  <div class="product-showcase-container">
+                    <img src="product7.jpg" alt="Forest Rose" class="floating-product-img">
+                    <div class="product-shadow-glow" style="background: radial-gradient(circle, rgba(140, 88, 74, 0.35) 0%, rgba(0,0,0,0) 70%)"></div>
+                  </div>
+                </div>
+                <!-- Slide 4: Lavender Dream -->
+                <div class="candle-slide" id="candleSlide4">
+                  <div class="product-showcase-container">
+                    <img src="product4.png" alt="Lavender Dream" class="floating-product-img">
+                    <div class="product-shadow-glow" style="background: radial-gradient(circle, rgba(228, 167, 197, 0.35) 0%, rgba(0,0,0,0) 70%)"></div>
+                  </div>
+                </div>
+                <!-- Slide 5: Amber & Ash -->
+                <div class="candle-slide" id="candleSlide5">
+                  <div class="product-showcase-container">
+                    <img src="product8.png" alt="Amber & Ash" class="floating-product-img">
+                    <div class="product-shadow-glow" style="background: radial-gradient(circle, rgba(156, 90, 60, 0.35) 0%, rgba(0,0,0,0) 70%)"></div>
+                  </div>
+                </div>
+                <!-- Slide 6: Ice Match -->
+                <div class="candle-slide prev-slide" id="candleSlide6">
+                  <div class="product-showcase-container">
+                    <img src="product5.png" alt="Ice Match" class="floating-product-img">
+                    <div class="product-shadow-glow" style="background: radial-gradient(circle, rgba(74, 158, 72, 0.35) 0%, rgba(0,0,0,0) 70%)"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Curved White Card Section -->
+          <div class="curved-white-card">
+            <!-- Controls Row -->
+            <div class="card-controls-row">
+              <button class="nav-arrow-btn" onclick="prevCandle()" aria-label="Previous Candle">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+              </button>
+              
+              <div class="size-options-container">
+                <!-- Option Card 1 -->
+                <div class="size-option-card active" onclick="selectCandleSize(1)" id="sizeOpt8">
+                  <div class="opt-label" id="optLabel1">Set of 3</div>
+                  <div class="opt-sub" id="optSub1">₹399</div>
+                </div>
+                <!-- Option Card 2 -->
+                <div class="size-option-card" onclick="selectCandleSize(2)" id="sizeOpt16">
+                  <div class="opt-label" id="optLabel2">Gift Pack</div>
+                  <div class="opt-sub" id="optSub2">₹449</div>
+                </div>
+              </div>
+
+              <button class="nav-arrow-btn" onclick="nextCandle()" aria-label="Next Candle">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </div>
+
+            <!-- Candle Details Block -->
+            <div class="candle-info-details">
+              <div class="title-price-btn-row">
+                <div class="title-price-col">
+                  <h2 id="candleTitle">Rainbow Drift</h2>
+                  <span class="active-price-tag" id="candlePrice">₹399</span>
+                </div>
+                <button class="curved-card-add-btn" id="candleAddBtn" onclick="addActiveCandleToCart()">
+                  ADD TO CART
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: SOAP -->
+        <section class="screen-view" id="soapView">
+          <div class="catalog-header">
+            <span class="category-eyebrow">Artisanal Cleansers</span>
+            <h2 class="catalog-title">Artisanal Soaps</h2>
+            <p class="catalog-subtitle">Cold-processed in small batches using nourishing organic botanical oils and pure minerals.</p>
+          </div>
+
+          <!-- Brand Narrative on Soaps -->
+          <div class="soap-brand-narrative">
+            <h3 class="narrative-tagline">Why Our Artisanal Soaps Are Famous</h3>
+            <p class="narrative-body">
+              We don’t just design soaps; we craft sensory cleansing rituals built for daily, repetitive luxury. Every single bar is carefully pH-balanced and customized to be gentle enough for kids’ sensitive skin. Made with 100% natural, skin-friendly botanical ingredients and pure plant fragments, they offer a rich, nourishing lather and beautiful natural fragrances.
+            </p>
+          </div>
+
+          <div class="products-grid">
+            <!-- Product 1: Raspberry Pastry Delice -->
+            <div class="product-card soap-card-p1">
+              <div class="product-img-wrapper">
+                <img src="soap1.jpg" alt="Raspberry Pastry Delice" class="soap-product-img">
+              </div>
+              <div class="product-info">
+                <h3>Raspberry Pastry Delice</h3>
+                <p class="product-desc">A mouthwatering, dessert-inspired pastry bar smelling of fresh raspberries and sweet vanilla butter. Formulated with real fruit fragments and nourishing mango butter, making it extremely skin-friendly.</p>
+                <div class="product-footer">
+                  <span class="price">₹99</span>
+                  <button class="add-to-cart-btn" onclick="addToCart('Raspberry Pastry Delice', 99.00, 'soap1.jpg')">
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 2: Pure Honey Oasis Bar -->
+            <div class="product-card soap-card-p2">
+              <div class="product-img-wrapper">
+                <img src="soap2.jpg" alt="Pure Honey Oasis Bar" class="soap-product-img">
+              </div>
+              <div class="product-info">
+                <h3>Pure Honey Oasis Bar</h3>
+                <p class="product-desc">Crafted with pure organic raw honey and cream, this soothing bar is specifically customized for kids and dry sensitive skin. A pH-balanced blend that is natural, deeply hydrating, and lightly sweet.</p>
+                <div class="product-footer">
+                  <span class="price">₹119</span>
+                  <button class="add-to-cart-btn" onclick="addToCart('Pure Honey Oasis Bar', 119.00, 'soap2.jpg')">
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 3: Kiwi Strawberry Seed Bar -->
+            <div class="product-card soap-card-p3">
+              <div class="product-img-wrapper">
+                <img src="soap3.jpg" alt="Kiwi Strawberry Seed Bar" class="soap-product-img">
+              </div>
+              <div class="product-info">
+                <h3>Kiwi Strawberry Seed Bar</h3>
+                <p class="product-desc">A colorful, refreshing fruit bar packed with sweet kiwi extracts and wild strawberries. Infused with natural poppy seeds that act as gentle, skin-friendly exfoliators for a soft, playful bath time.</p>
+                <div class="product-footer">
+                  <span class="price">₹109</span>
+                  <button class="add-to-cart-btn" onclick="addToCart('Kiwi Strawberry Seed Bar', 109.00, 'soap3.jpg')">
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 4: Glycerin Toy Surprise Kids Bar -->
+            <div class="product-card soap-card-p4">
+              <div class="product-img-wrapper">
+                <img src="soap4.jpg" alt="Glycerin Toy Surprise Kids Bar" class="soap-product-img">
+              </div>
+              <div class="product-info">
+                <h3>Glycerin Toy Surprise Kids Bar</h3>
+                <p class="product-desc">A crystal-clear, pH-balanced glycerin soap containing a fun Toy Story figure inside. 100% natural, unscented, and customized specifically for kids’ skin.</p>
+                <div class="product-footer">
+                  <span class="price">₹99</span>
+                  <button class="add-to-cart-btn" onclick="addToCart('Glycerin Toy Surprise Kids Bar', 99.00, 'soap4.jpg')">
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 5: Golden Turmeric Honey Healing Bar -->
+            <div class="product-card soap-card-p5">
+              <div class="product-img-wrapper">
+                <img src="soap5.jpg" alt="Golden Turmeric Honey Healing Bar" class="soap-product-img">
+              </div>
+              <div class="product-info">
+                <h3>Golden Turmeric Honey Healing Bar</h3>
+                <p class="product-desc">Formulated with organic turmeric extract and raw honey to soothe blemishes and reduce dryness. Extremely natural, nourishing, and healing.</p>
+                <div class="product-footer">
+                  <span class="price">₹129</span>
+                  <button class="add-to-cart-btn" onclick="addToCart('Golden Turmeric Honey Healing Bar', 129.00, 'soap5.jpg')">
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 6: Espresso Macchiato Scrub Bar -->
+            <div class="product-card soap-card-p6">
+              <div class="product-img-wrapper">
+                <img src="soap6.jpg" alt="Espresso Macchiato Scrub Bar" class="soap-product-img">
+              </div>
+              <div class="product-info">
+                <h3>Espresso Macchiato Scrub Bar</h3>
+                <p class="product-desc">A dual-layered coffee and fresh cream bar packed with real ground coffee beans for natural exfoliation. Rich, energizing, and skin-friendly.</p>
+                <div class="product-footer">
+                  <span class="price">₹119</span>
+                  <button class="add-to-cart-btn" onclick="addToCart('Espresso Macchiato Scrub Bar', 119.00, 'soap6.jpg')">
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Cart Drawer Overlay -->
+      <div class="cart-drawer-overlay" id="cartOverlay">
+        <div class="cart-drawer">
+          <div class="cart-header">
+            <h3>Your Curation</h3>
+            <button class="close-cart-btn" id="closeCartBtn" aria-label="Close Cart">&times;</button>
+          </div>
+          <div class="cart-divider"></div>
+          <div class="cart-items" id="cartItemsContainer">
+            <!-- Dynamic Cart Items go here -->
+            <div class="empty-cart-state">
+              <p>Your curation is currently empty.</p>
+              <button class="secondary-btn" onclick="closeCart(); navigateToSection('candles')">Find your companion</button>
+            </div>
+          </div>
+          <div class="cart-footer">
+            <div class="cart-total-row">
+              <span>Subtotal</span>
+              <span id="cartSubtotal">₹0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="checkoutAlert()">Proceed to Checkout</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Member Login Modal -->
+      <div class="info-modal-overlay" id="infoModalOverlay">
+        <div class="info-modal">
+          <button class="close-modal-btn" onclick="closeInfoModal()">&times;</button>
+          <div class="login-icon-large-container">
+            <img src="person.png" alt="Account" class="login-icon-large">
+          </div>
+          <h3>Welcome Back</h3>
+          <p>Sign in to access your curated orders, sensory preferences, and members-only small-batch releases.</p>
+          <form class="modal-form" onsubmit="handleSubscribe(event)">
+            <input type="email" placeholder="Email Address" required class="modal-input">
+            <input type="password" placeholder="Password" required class="modal-input">
+            <button type="submit" class="modal-btn">Sign In to Portal</button>
+          </form>
+          <div class="modal-footer-link">
+            <span>New to the circle? <a href="#" onclick="alert('Registration ritual simulated!')">Create account</a></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FLOATING NAVIGATION BAR AT BOTTOM (Blue Themed) -->
+      <div class="bottom-nav-wrapper">
+        <nav class="bottom-nav">
+          <!-- Home Tab (Initially active) -->
+          <button class="nav-item active" onclick="navigateToSection('home')" id="nav-home">
+            <span class="nav-icon-container">
+              <img src="home.png" alt="Home" class="nav-icon-img">
+            </span>
+            <span class="nav-label">Home</span>
+          </button>
+
+          <!-- Candle Tab -->
+          <button class="nav-item" onclick="navigateToSection('candles')" id="nav-candles">
+            <span class="nav-icon-container">
+              <img src="candles.png" alt="Candles" class="nav-icon-img">
+            </span>
+            <span class="nav-label">Candle</span>
+          </button>
+
+          <!-- Soap Tab -->
+          <button class="nav-item" onclick="navigateToSection('soap')" id="nav-soap">
+            <span class="nav-icon-container">
+              <img src="soap.png" alt="Soap" class="nav-icon-img">
+            </span>
+            <span class="nav-label">Soap</span>
+          </button>
+        </nav>
+
+        <!-- Floating Login Button -->
+        <button class="hex-action-btn" onclick="openInfoModal()" aria-label="Account Login">
+          <img src="person.png" alt="Login" class="login-icon-img">
+        </button>
+      </div>
+
+    </div> <!-- /app-container -->
+  </div> <!-- /phone-frame -->
+
+  <script src="app.js"></script>
+</body>
+</html>

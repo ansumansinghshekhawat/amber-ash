@@ -1,0 +1,2308 @@
+/* -------------------------------------------------------------
+ * Brand Identity & Color Tokens (Amber & Ash - Light Blue Theme)
+ * ------------------------------------------------------------- */
+:root {
+  --color-bg-light: #ffffff;
+  --color-bg-subtle: #f6f8fb;
+  --color-bg-card: #ffffff;
+  --color-border-subtle: #e4eaf0;
+  
+  --color-primary-blue: #1e3d59; /* Deep luxury navy blue */
+  --color-accent-blue: #3b7ce5;  /* Soft signature accent blue */
+  --color-accent-light: #e8eff6; /* Ice blue accent */
+  
+  --color-text-dark: #121c26;    /* Dark navy-charcoal for readability */
+  --color-text-medium: #4a5c6e;  /* Medium slate blue */
+  --color-text-muted: #8fa0b0;   /* Muted gray-blue */
+  --color-white: #ffffff;
+  --color-black: #000000;
+  
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Outfit', 'Inter', -apple-system, sans-serif;
+  
+  --shadow-premium: 0 16px 36px rgba(30, 61, 89, 0.15);
+  --shadow-soft: 0 8px 24px rgba(30, 61, 89, 0.06);
+  --shadow-card: 0 4px 15px rgba(30, 61, 89, 0.04);
+  --border-glass: 1px solid rgba(30, 61, 89, 0.08);
+}
+
+/* Reset & Base Rules */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: #f0f4f8;
+  color: var(--color-text-dark);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* -------------------------------------------------------------
+ * Desktop Backdrop (Light White/Blue Aesthetic)
+ * ------------------------------------------------------------- */
+.desktop-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, #ffffff 0%, #eef3f7 100%);
+}
+
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.4;
+  animation: orb-float 20s infinite ease-in-out alternate;
+}
+
+.orb-1 {
+  width: 500px;
+  height: 500px;
+  background: #d4e5f7;
+  top: -100px;
+  left: -100px;
+  animation-duration: 25s;
+}
+
+.orb-2 {
+  width: 600px;
+  height: 600px;
+  background: #e3ecf5;
+  bottom: -200px;
+  right: -100px;
+  animation-duration: 30s;
+}
+
+.orb-3 {
+  width: 450px;
+  height: 450px;
+  background: #e9f0f8;
+  top: 35%;
+  left: 25%;
+  opacity: 0.3;
+  animation-duration: 18s;
+}
+
+@keyframes orb-float {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(60px, 40px) scale(1.15); }
+}
+
+/* -------------------------------------------------------------
+ * Device chassis Wrapper (Simulates Phone Viewport on Desktop)
+ * ------------------------------------------------------------- */
+.phone-frame {
+  position: relative;
+  width: 402px;
+  height: 840px;
+  border: 12px solid #e1e5eb;
+  border-radius: 48px;
+  box-shadow: 
+    0 0 0 4px #cbd2db,
+    0 30px 60px rgba(30, 61, 89, 0.15),
+    inset 0 0 10px rgba(0, 0, 0, 0.05);
+  z-index: 10;
+  overflow: hidden;
+  background: var(--color-bg-light);
+  display: flex;
+  flex-direction: column;
+}
+
+.phone-frame::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* Status Bar & Notch Simulator */
+.phone-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 28px;
+  background-color: #e1e5eb;
+  border-bottom-left-radius: 18px;
+  border-bottom-right-radius: 18px;
+  z-index: 99;
+}
+
+.phone-status-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 24px 0 24px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-medium);
+  z-index: 95;
+  pointer-events: none;
+}
+
+.status-icons {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  opacity: 0.8;
+}
+
+.status-icon {
+  width: 13px;
+  height: 13px;
+}
+
+/* -------------------------------------------------------------
+ * App Core Viewport & Base Scrollable Area
+ * ------------------------------------------------------------- */
+.app-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-bg-light);
+}
+
+.screens-wrapper {
+  flex: 1;
+  display: flex;
+  width: 300%;
+  height: 100%;
+  transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+  background-color: var(--color-bg-light);
+}
+
+.screen-view {
+  position: relative;
+  width: 33.333%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-bottom: 120px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.screen-view::-webkit-scrollbar {
+  width: 4px;
+}
+
+.screen-view::-webkit-scrollbar-thumb {
+  background: rgba(30, 61, 89, 0.1);
+  border-radius: 10px;
+}
+
+/* -------------------------------------------------------------
+ * Header Overlay (Floats elegant and readable on homepage slider)
+ * ------------------------------------------------------------- */
+.app-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 90px;
+  padding: 45px 20px 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 80;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0) 100%);
+  pointer-events: none;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.logo-img {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
+}
+
+.cart-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  pointer-events: auto;
+}
+
+.cart-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.cart-btn:active {
+  transform: scale(0.95);
+}
+
+.cart-icon-img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  filter: invert(100%);
+}
+
+.cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background-color: var(--color-accent-blue);
+  color: var(--color-white);
+  font-size: 11px;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+
+/* -------------------------------------------------------------
+ * SECTION 1: HOMEPAGE ROTATING SLIDESHOW
+ * ------------------------------------------------------------- */
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 60%; /* covers 2/3 part of the screen */
+  min-height: 420px;
+  overflow: hidden;
+  background-color: var(--color-bg-subtle);
+}
+
+.hero-slideshow {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.hero-slideshow .slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+  z-index: 1;
+}
+
+.hero-slideshow .slide.active {
+  opacity: 1;
+  z-index: 2;
+}
+
+.hero-gradient-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(to top, var(--color-bg-light) 0%, rgba(255, 255, 255, 0) 100%);
+  z-index: 10;
+}
+
+/* Brand Details Block */
+.brand-details-container {
+  padding: 35px 24px 20px 24px;
+  text-align: center;
+  background-color: var(--color-bg-light);
+}
+
+.brand-tagline {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-text-dark);
+  line-height: 1.35;
+  margin-bottom: 18px;
+}
+
+.brand-tagline .accent-font {
+  font-style: italic;
+  font-family: var(--font-serif);
+  color: var(--color-accent-blue);
+}
+
+.brand-divider {
+  width: 40px;
+  height: 2px;
+  background-color: var(--color-accent-blue);
+  margin: 0 auto 18px auto;
+  border-radius: 2px;
+}
+
+.brand-description {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--color-text-medium);
+  font-weight: 300;
+  text-align: justify;
+}
+
+.brand-name-inline {
+  color: var(--color-primary-blue);
+  font-weight: 500;
+}
+
+/* -------------------------------------------------------------
+ * BRAND GIFTING SECTION (Amber & Ash - Beautiful Gifting Area)
+ * ------------------------------------------------------------- */
+.gifting-section {
+  padding: 30px 24px 40px 24px;
+  text-align: center;
+  background-color: var(--color-bg-subtle);
+  border-top: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.gifting-title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text-dark);
+  margin-bottom: 12px;
+}
+
+.gifting-divider {
+  width: 40px;
+  height: 2px;
+  background-color: var(--color-accent-blue);
+  margin: 0 auto 16px auto;
+  border-radius: 2px;
+}
+
+.gifting-description {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--color-text-medium);
+  font-weight: 300;
+  margin-bottom: 25px;
+  text-align: justify;
+}
+
+.gifting-image-container {
+  width: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow-premium);
+  margin-bottom: 20px;
+  border: 4px solid var(--color-white);
+}
+
+.gifting-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.gifting-detail-text {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-text-medium);
+  font-style: italic;
+  font-weight: 300;
+}
+
+/* -------------------------------------------------------------
+ * CATALOG VIEWS STYLING (CANDLES & SOAPS - Light Theme)
+ * ------------------------------------------------------------- */
+.catalog-header {
+  padding: 100px 24px 20px 24px;
+}
+
+.category-eyebrow {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: var(--color-accent-blue);
+  font-weight: 700;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.catalog-title {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--color-text-dark);
+  margin-bottom: 8px;
+}
+
+.catalog-subtitle {
+  font-size: 13px;
+  color: var(--color-text-medium);
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+.products-grid {
+  padding: 10px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.product-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 24px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: var(--shadow-card);
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-soft);
+}
+
+.product-img-wrapper {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  background: radial-gradient(circle at center, #edf2f7 0%, #e2e8f0 100%);
+  overflow: hidden;
+}
+
+.card-badge-new {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: var(--color-primary-blue);
+  color: var(--color-white);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 30px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  z-index: 10;
+}
+
+.product-visual {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-hero-img-extract {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.candle-label-overlay {
+  position: absolute;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(30, 61, 89, 0.4);
+  border: 1px solid rgba(30, 61, 89, 0.15);
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(4px);
+  border-radius: 4px;
+}
+
+.candle-v1 {
+  background: #f7fafc;
+}
+
+.flame-glow {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, rgba(230,169,59,0.2) 0%, rgba(0,0,0,0) 70%);
+  top: 20%;
+  right: 15%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.candle-v2 {
+  background: radial-gradient(circle at center, #cbd5e0 0%, #a0aec0 100%);
+}
+
+.smoke-glow {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(0,0,0,0) 70%);
+  top: 10%;
+  border-radius: 50%;
+}
+
+.candle-v3 {
+  background: radial-gradient(circle at center, #c3dafe 0%, #a3bffa 100%);
+}
+
+/* -------------------------------------------------------------
+ * SOAP SECTION REDESIGN
+ * ------------------------------------------------------------- */
+
+/* Soap brand narrative tagline and body */
+.soap-brand-narrative {
+  margin: 10px 20px 25px 20px;
+  padding: 20px;
+  background: var(--color-bg-light);
+  border: 1px dashed rgba(30, 61, 89, 0.15);
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+}
+
+.soap-brand-narrative .narrative-tagline {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text-dark);
+  margin-bottom: 10px;
+}
+
+.soap-brand-narrative .narrative-body {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+/* Custom backgrounds for each soap card */
+.soap-card-p1 {
+  background: linear-gradient(135deg, #fff2f4 0%, #ffccd5 100%) !important;
+  border-color: rgba(255, 204, 213, 0.6) !important;
+}
+
+.soap-card-p2 {
+  background: linear-gradient(135deg, #fdf7e7 0%, #f6e5bc 100%) !important;
+  border-color: rgba(246, 229, 188, 0.6) !important;
+}
+
+.soap-card-p3 {
+  background: linear-gradient(135deg, #eaf6ea 0%, #fdebf2 100%) !important;
+  border-color: rgba(212, 237, 218, 0.6) !important;
+}
+
+.soap-card-p4 {
+  background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%) !important;
+  border-color: rgba(178, 235, 242, 0.6) !important;
+}
+
+.soap-card-p5 {
+  background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%) !important;
+  border-color: rgba(255, 224, 178, 0.6) !important;
+}
+
+.soap-card-p6 {
+  background: linear-gradient(135deg, #efe7dd 0%, #d2c4b4 100%) !important;
+  border-color: rgba(210, 196, 180, 0.6) !important;
+}
+
+/* Make sure the image covers the top area nicely */
+.soap-product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Custom styling for soap card image wrapper background override */
+.soap-card-p1 .product-img-wrapper,
+.soap-card-p2 .product-img-wrapper,
+.soap-card-p3 .product-img-wrapper,
+.soap-card-p4 .product-img-wrapper,
+.soap-card-p5 .product-img-wrapper,
+.soap-card-p6 .product-img-wrapper {
+  background: transparent !important;
+}
+
+/* "Add to Cart" button styling inside soap cards: White background, black text */
+.soap-card-p1 .add-to-cart-btn,
+.soap-card-p2 .add-to-cart-btn,
+.soap-card-p3 .add-to-cart-btn,
+.soap-card-p4 .add-to-cart-btn,
+.soap-card-p5 .add-to-cart-btn,
+.soap-card-p6 .add-to-cart-btn {
+  background-color: var(--color-white) !important;
+  color: #000000 !important;
+  border: 1px solid rgba(0, 0, 0, 0.05) !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05) !important;
+}
+
+.soap-card-p1 .add-to-cart-btn:hover,
+.soap-card-p2 .add-to-cart-btn:hover,
+.soap-card-p3 .add-to-cart-btn:hover,
+.soap-card-p4 .add-to-cart-btn:hover,
+.soap-card-p5 .add-to-cart-btn:hover,
+.soap-card-p6 .add-to-cart-btn:hover {
+  background-color: #000000 !important;
+  color: var(--color-white) !important;
+  border-color: #000000 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+.product-info {
+  padding: 20px;
+}
+
+.product-info h3 {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text-dark);
+  margin-bottom: 6px;
+}
+
+.product-desc {
+  font-size: 13px;
+  color: var(--color-text-medium);
+  line-height: 1.5;
+  font-weight: 300;
+  margin-bottom: 18px;
+}
+
+.product-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text-dark);
+}
+
+.add-to-cart-btn {
+  background: transparent;
+  border: 1px solid var(--color-primary-blue);
+  color: var(--color-primary-blue);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.add-to-cart-btn:hover {
+  background: var(--color-primary-blue);
+  color: var(--color-white);
+}
+
+.add-to-cart-btn:active {
+  transform: scale(0.96);
+}
+
+/* -------------------------------------------------------------
+ * FLOATING NAVIGATION BAR (Solid Luxury Blue Theme)
+ * ------------------------------------------------------------- */
+.bottom-nav-wrapper {
+  position: absolute;
+  bottom: 12px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  gap: 12px;
+  z-index: 90;
+  align-items: center;
+}
+
+.bottom-nav {
+  flex: 1;
+  background-color: var(--color-primary-blue); /* Solid elegant blue bar */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 8px;
+  border-radius: 100px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow-premium);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  padding: 10px 12px;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: background-color 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+              color 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+              padding 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+              gap 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  gap: 0px;
+}
+
+/* Active tab becomes white */
+.nav-item.active {
+  background-color: var(--color-white);
+  color: var(--color-primary-blue);
+  padding: 10px 20px;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.nav-icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-icon-img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  filter: invert(100%); /* Make it white on deep blue */
+  transition: filter 0.3s ease;
+}
+
+.nav-item.active .nav-icon-img {
+  /* Set filter to turn it into dark navy blue `#1e3d59` when tab is active */
+  filter: invert(21%) sepia(31%) saturate(2200%) hue-rotate(185deg) brightness(95%) contrast(90%);
+}
+
+.nav-label {
+  font-size: 13px;
+  font-weight: 600;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: max-width 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+              opacity 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.nav-item.active .nav-label {
+  max-width: 80px;
+  opacity: 1;
+}
+
+/* Hexagon Floating Action Button */
+.hex-action-btn {
+  width: 52px;
+  height: 52px;
+  background-color: var(--color-primary-blue);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-premium);
+  transition: all 0.3s ease;
+}
+
+.hex-action-btn:hover {
+  background-color: var(--color-white);
+  transform: translateY(-2px);
+}
+
+.hex-action-btn:active {
+  transform: scale(0.95);
+}
+
+.login-icon-img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  filter: invert(100%);
+  transition: filter 0.3s ease;
+}
+
+.hex-action-btn:hover .login-icon-img {
+  filter: invert(21%) sepia(31%) saturate(2200%) hue-rotate(185deg) brightness(95%) contrast(90%);
+}
+
+/* -------------------------------------------------------------
+ * SHOPPING CART DRAWER OVERLAY (Light Theme)
+ * ------------------------------------------------------------- */
+.cart-drawer-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 150;
+  background-color: rgba(30, 61, 89, 0.4);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.cart-drawer-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.cart-drawer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 70%;
+  background-color: var(--color-white);
+  border-top-left-radius: 32px;
+  border-top-right-radius: 32px;
+  border-top: 1px solid var(--color-border-subtle);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  box-shadow: 0 -10px 30px rgba(30, 61, 89, 0.08);
+}
+
+.cart-drawer-overlay.active .cart-drawer {
+  transform: translateY(0);
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 4px;
+}
+
+.cart-header h3 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text-dark);
+}
+
+.close-cart-btn {
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  font-size: 28px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.close-cart-btn:hover {
+  color: var(--color-text-dark);
+}
+
+.cart-divider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-border-subtle);
+  margin: 12px 0;
+}
+
+.cart-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 0;
+}
+
+.empty-cart-state {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--color-text-medium);
+  gap: 15px;
+  font-size: 14px;
+}
+
+.secondary-btn {
+  background: transparent;
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-primary-blue);
+  font-family: var(--font-sans);
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.secondary-btn:hover {
+  background: var(--color-bg-subtle);
+  border-color: var(--color-text-muted);
+}
+
+/* Cart Item Cards */
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.cart-item-img {
+  width: 55px;
+  height: 55px;
+  border-radius: 12px;
+  background: var(--color-bg-subtle);
+  object-fit: cover;
+  border: 1px solid var(--color-border-subtle);
+}
+
+.cart-item-visual-thumb {
+  width: 55px;
+  height: 55px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-item-details {
+  flex: 1;
+}
+
+.cart-item-details h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-dark);
+  margin-bottom: 4px;
+}
+
+.cart-item-price {
+  font-size: 13px;
+  color: var(--color-text-medium);
+  font-weight: 700;
+}
+
+.cart-item-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--color-bg-subtle);
+  padding: 4px 8px;
+  border-radius: 30px;
+  border: 1px solid var(--color-border-subtle);
+}
+
+.cart-qty-btn {
+  background: transparent;
+  border: none;
+  color: var(--color-text-dark);
+  font-size: 14px;
+  cursor: pointer;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-qty-val {
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 15px;
+  text-align: center;
+}
+
+.cart-remove-btn {
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 4px;
+  transition: color 0.2s ease;
+  font-size: 12px;
+  margin-left: 5px;
+}
+
+.cart-remove-btn:hover {
+  color: #ff6b6b;
+}
+
+.cart-footer {
+  padding-top: 15px;
+}
+
+.cart-total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 15px;
+  color: var(--color-text-medium);
+}
+
+.cart-total-row span:last-child {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--color-text-dark);
+}
+
+.checkout-btn {
+  width: 100%;
+  background: var(--color-primary-blue);
+  color: var(--color-white);
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 16px;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 4px 15px rgba(30, 61, 89, 0.1);
+}
+
+.checkout-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(30, 61, 89, 0.2);
+}
+
+/* -------------------------------------------------------------
+ * MODAL DIALOGS (Inner Circle Modal)
+ * ------------------------------------------------------------- */
+.info-modal-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 200;
+  background-color: rgba(30, 61, 89, 0.45);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.info-modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.info-modal {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-subtle);
+  padding: 30px 24px;
+  width: 85%;
+  border-radius: 32px;
+  text-align: center;
+  position: relative;
+  transform: scale(0.9);
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: var(--shadow-premium);
+}
+
+.info-modal-overlay.active .info-modal {
+  transform: scale(1);
+}
+
+.close-modal-btn {
+  position: absolute;
+  top: 15px;
+  right: 18px;
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.login-icon-large-container {
+  width: 65px;
+  height: 65px;
+  background-color: var(--color-bg-subtle);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px auto;
+  border: 1px solid var(--color-border-subtle);
+}
+
+.login-icon-large {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  filter: invert(21%) sepia(31%) saturate(2200%) hue-rotate(185deg) brightness(95%) contrast(90%);
+}
+
+.modal-footer-link {
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--color-text-medium);
+}
+
+.modal-footer-link a {
+  color: var(--color-accent-blue);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.modal-footer-link a:hover {
+  text-decoration: underline;
+}
+
+.info-modal h3 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  color: var(--color-text-dark);
+  margin-bottom: 10px;
+}
+
+.info-modal p {
+  font-size: 13px;
+  color: var(--color-text-medium);
+  line-height: 1.6;
+  margin-bottom: 20px;
+  font-weight: 300;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-input {
+  background-color: var(--color-bg-subtle);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text-dark);
+  font-family: var(--font-sans);
+  padding: 14px 20px;
+  border-radius: 40px;
+  font-size: 13px;
+  outline: none;
+  text-align: center;
+  transition: border-color 0.2s ease;
+}
+
+.modal-input:focus {
+  border-color: var(--color-accent-blue);
+}
+
+.modal-btn {
+  background-color: var(--color-primary-blue);
+  color: var(--color-white);
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 14px;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.modal-btn:hover {
+  background-color: var(--color-accent-blue);
+  box-shadow: 0 4px 12px rgba(30, 61, 89, 0.2);
+}
+
+/* -------------------------------------------------------------
+ * REDESIGNED CANDLES INTERFACE STYLING
+ * ------------------------------------------------------------- */
+.purple-showcase {
+  position: relative;
+  width: 100%;
+  height: 80%;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none; /* Let touches pass through to size/nav controls underneath */
+}
+
+.purple-gradient-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 80%; /* Match showcase height */
+  background: linear-gradient(180deg, #d3f3f1 0%, #11051b 100%);
+  z-index: 1; /* Render behind card */
+  transition: background 0.45s ease;
+}
+
+.showcase-bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80%; /* Match showcase height */
+  object-fit: cover;
+  opacity: 0;
+  z-index: 2; /* Render behind card */
+  transition: opacity 0.45s ease;
+}
+
+.showcase-bg-image.active {
+  opacity: 0.55;
+}
+
+#candleBgImg2.showcase-bg-image.active {
+  opacity: 0.85; /* background3.png needs more opacity */
+}
+
+/* Background Text for Lavender */
+.candle-bg-text {
+  position: absolute;
+  top: 36%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+  font-family: var(--font-serif);
+  font-size: 78px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  color: rgba(255, 255, 255, 0.28);
+  text-transform: uppercase;
+  z-index: 3; /* Behind card (20) and slides (30), but in front of background gradient (1) */
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1),
+              transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  white-space: nowrap;
+}
+
+.candle-bg-text.active {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Sliding Product Carousel Viewport */
+.candle-carousel-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.candle-carousel-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.candle-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  transform-origin: center 115%;
+  transition: transform 0.65s cubic-bezier(0.25, 1, 0.5, 1), 
+              opacity 0.65s cubic-bezier(0.25, 1, 0.5, 1),
+              z-index 0.65s cubic-bezier(0.25, 1, 0.5, 1);
+  opacity: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.candle-slide.active-slide {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+  z-index: 30;
+}
+
+.candle-slide.prev-slide {
+  opacity: 1;
+  transform: rotate(-32deg) translateY(165px) translateX(-25px) scale(0.12);
+  z-index: 10;
+}
+
+.candle-slide.next-slide {
+  opacity: 1;
+  transform: rotate(32deg) translateY(165px) translateX(25px) scale(0.12);
+  z-index: 10;
+}
+
+.candle-slide.far-slide {
+  opacity: 0;
+  transform: rotate(0deg) translateY(200px) scale(0.01);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.product-showcase-container {
+  position: absolute;
+  bottom: -60px; /* overlays the white card so bottom of candle touches bottom half of white card */
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  z-index: 25; /* Float on top of white card border so it is fully visible */
+  pointer-events: none;
+}
+
+.floating-product-img {
+  max-height: 380px; /* Bigger candle image */
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.4));
+  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), 
+              filter 0.4s ease;
+}
+
+/* Card framing for JPG product images (polaroid effect) */
+#candleSlide1 .floating-product-img,
+#candleSlide3 .floating-product-img {
+  border: 5px solid var(--color-white) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25) !important;
+  background-color: var(--color-white);
+  padding: 6px;
+  max-height: 340px; /* slightly smaller to fit visual height nicely */
+}
+
+/* Slide 0 (Rainbow Drift) Specific Animations */
+#candleSlide0 .floating-product-img {
+  animation: floatCandle0 4s ease-in-out infinite;
+}
+
+#candleSlide0 .product-shadow-glow {
+  position: absolute;
+  bottom: -15px;
+  width: 180px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(233, 183, 206, 0.4) 0%, rgba(0,0,0,0) 70%);
+  filter: blur(5px);
+  z-index: 1;
+  pointer-events: none;
+  animation: shadowScale 4s ease-in-out infinite;
+}
+
+/* Slide 1 (Golden Sandalwood) Specific Animations (Centering and polaroid card float) */
+#candleSlide1 .floating-product-img {
+  animation: floatCandle1 4s ease-in-out infinite;
+}
+
+#candleSlide1 .product-shadow-glow {
+  position: absolute;
+  bottom: -15px;
+  width: 180px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(163, 112, 76, 0.35) 0%, rgba(0,0,0,0) 70%);
+  filter: blur(5px);
+  z-index: 1;
+  pointer-events: none;
+  animation: shadowScale1 4s ease-in-out infinite;
+}
+
+/* Slide 2 (Moon Petals) Specific Animations (Horizontal shift baked in to center the candles) */
+#candleSlide2 .floating-product-img {
+  animation: floatCandle2 4s ease-in-out infinite;
+}
+
+#candleSlide2 .product-shadow-glow {
+  position: absolute;
+  bottom: -15px;
+  width: 180px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 239, 193, 0.35) 0%, rgba(0,0,0,0) 70%);
+  filter: blur(5px);
+  z-index: 1;
+  pointer-events: none;
+  animation: shadowScale2 4s ease-in-out infinite;
+}
+
+/* Slide 3 (Forest Rose) Specific Animations (Centering and polaroid card float) */
+#candleSlide3 .floating-product-img {
+  animation: floatCandle3 4s ease-in-out infinite;
+}
+
+#candleSlide3 .product-shadow-glow {
+  position: absolute;
+  bottom: -15px;
+  width: 180px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(140, 88, 74, 0.35) 0%, rgba(0,0,0,0) 70%);
+  filter: blur(5px);
+  z-index: 1;
+  pointer-events: none;
+  animation: shadowScale3 4s ease-in-out infinite;
+}
+
+/* Slide 4 (Lavender Dream) Specific Animations (Centering and slightly touching border) */
+#candleSlide4 .floating-product-img {
+  animation: floatCandle4 4s ease-in-out infinite;
+}
+
+#candleSlide4 .product-shadow-glow {
+  position: absolute;
+  bottom: -15px;
+  width: 180px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(228, 167, 197, 0.35) 0%, rgba(0,0,0,0) 70%);
+  filter: blur(5px);
+  z-index: 1;
+  pointer-events: none;
+  animation: shadowScale4 4s ease-in-out infinite;
+}
+
+/* Slide 5 (Amber & Ash) Specific Animations (Dynamic horizontal and vertical centering) */
+#candleSlide5 .floating-product-img {
+  animation: floatCandle5 4s ease-in-out infinite;
+}
+
+#candleSlide5 .product-shadow-glow {
+  position: absolute;
+  bottom: -15px;
+  width: 180px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(156, 90, 60, 0.35) 0%, rgba(0,0,0,0) 70%);
+  filter: blur(5px);
+  z-index: 1;
+  pointer-events: none;
+  animation: shadowScale5 4s ease-in-out infinite;
+}
+
+/* Slide 6 (Ice Match) Specific Animations (Centering and slightly touching border) */
+#candleSlide6 .floating-product-img {
+  animation: floatCandle6 4s ease-in-out infinite;
+}
+
+#candleSlide6 .product-shadow-glow {
+  position: absolute;
+  bottom: -15px;
+  width: 180px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(74, 158, 72, 0.35) 0%, rgba(0,0,0,0) 70%);
+  filter: blur(5px);
+  z-index: 1;
+  pointer-events: none;
+  animation: shadowScale6 4s ease-in-out infinite;
+}
+
+@keyframes floatCandle0 {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes floatCandle1 {
+  0% { transform: translateX(15px) translateY(-25px); }
+  50% { transform: translateX(15px) translateY(-35px); }
+  100% { transform: translateX(15px) translateY(-25px); }
+}
+
+@keyframes floatCandle2 {
+  0% { transform: translateX(-24px) translateY(-8px); }
+  50% { transform: translateX(-24px) translateY(-18px); }
+  100% { transform: translateX(-24px) translateY(-8px); }
+}
+
+@keyframes floatCandle3 {
+  0% { transform: translateX(0px) translateY(-5px); }
+  50% { transform: translateX(0px) translateY(-15px); }
+  100% { transform: translateX(0px) translateY(-5px); }
+}
+
+@keyframes floatCandle4 {
+  0% { transform: translateX(0px) translateY(-15px); }
+  50% { transform: translateX(0px) translateY(-25px); }
+  100% { transform: translateX(0px) translateY(-15px); }
+}
+
+@keyframes floatCandle5 {
+  0% { transform: translateX(0px) translateY(-15px); }
+  50% { transform: translateX(0px) translateY(-25px); }
+  100% { transform: translateX(0px) translateY(-15px); }
+}
+
+@keyframes floatCandle6 {
+  0% { transform: translateX(-20px) translateY(-25px); }
+  50% { transform: translateX(-20px) translateY(-35px); }
+  100% { transform: translateX(-20px) translateY(-25px); }
+}
+
+@keyframes shadowScale {
+  0% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(0.85); opacity: 0.4; }
+  100% { transform: scale(1); opacity: 0.8; }
+}
+
+@keyframes shadowScale1 {
+  0% { transform: translateX(15px) scale(1); opacity: 0.8; }
+  50% { transform: translateX(15px) scale(0.85); opacity: 0.4; }
+  100% { transform: translateX(15px) scale(1); opacity: 0.8; }
+}
+
+@keyframes shadowScale2 {
+  0% { transform: translateX(-24px) scale(1); opacity: 0.8; }
+  50% { transform: translateX(-24px) scale(0.85); opacity: 0.4; }
+  100% { transform: translateX(-24px) scale(1); opacity: 0.8; }
+}
+
+@keyframes shadowScale3 {
+  0% { transform: translateX(0px) scale(1); opacity: 0.8; }
+  50% { transform: translateX(0px) scale(0.85); opacity: 0.4; }
+  100% { transform: translateX(0px) scale(1); opacity: 0.8; }
+}
+
+@keyframes shadowScale4 {
+  0% { transform: translateX(0px) scale(1); opacity: 0.8; }
+  50% { transform: translateX(0px) scale(0.85); opacity: 0.4; }
+  100% { transform: translateX(0px) scale(1); opacity: 0.8; }
+}
+
+@keyframes shadowScale5 {
+  0% { transform: translateX(0px) scale(1); opacity: 0.8; }
+  50% { transform: translateX(0px) scale(0.85); opacity: 0.4; }
+  100% { transform: translateX(0px) scale(1); opacity: 0.8; }
+}
+
+@keyframes shadowScale6 {
+  0% { transform: translateX(-20px) scale(1); opacity: 0.8; }
+  50% { transform: translateX(-20px) scale(0.85); opacity: 0.4; }
+  100% { transform: translateX(-20px) scale(1); opacity: 0.8; }
+}
+
+/* Curved White Card */
+.curved-white-card {
+  position: relative;
+  background-color: var(--color-white);
+  border-radius: 40px 40px 0 0; /* bends upward at top corners */
+  height: 20%;
+  padding: 16px 20px 84px 20px; /* leaves room for floating bottom nav */
+  margin-top: -30px; /* overlay the purple showcase */
+  z-index: 20;
+  box-shadow: 0 -12px 30px rgba(30, 61, 89, 0.08);
+  border-top: 1px solid rgba(255, 255, 255, 0.95);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-controls-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 10px;
+}
+
+.nav-arrow-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--color-bg-subtle);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-primary-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: var(--shadow-card);
+}
+
+.nav-arrow-btn:hover {
+  background-color: var(--color-primary-blue);
+  color: var(--color-white);
+  border-color: var(--color-primary-blue);
+  transform: scale(1.06);
+}
+
+.nav-arrow-btn:active {
+  transform: scale(0.94);
+}
+
+.size-options-container {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  justify-content: center;
+}
+
+.size-option-card {
+  flex: 1;
+  background-color: var(--color-bg-subtle);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 12px;
+  padding: 6px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  box-shadow: var(--shadow-card);
+}
+
+.size-option-card:hover {
+  border-color: var(--color-accent-blue);
+  background-color: var(--color-white);
+}
+
+.size-option-card.active {
+  background-color: var(--color-white);
+  border-color: var(--color-primary-blue);
+  border-width: 2px;
+  box-shadow: var(--shadow-soft);
+}
+
+.size-option-card .opt-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-dark);
+  margin-bottom: 1px;
+}
+
+.size-option-card .opt-sub {
+  font-size: 10px;
+  color: var(--color-text-medium);
+  font-weight: 400;
+}
+
+.candle-info-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.title-price-btn-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.title-price-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.title-price-col h2 {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-text-dark);
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+}
+
+.active-price-tag {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-primary-blue);
+  letter-spacing: -0.3px;
+}
+
+.curved-card-add-btn {
+  flex-shrink: 0;
+  width: 125px;
+  background-color: var(--color-primary-blue);
+  color: var(--color-white);
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  padding: 11px 16px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 4px 12px rgba(30, 61, 89, 0.12);
+  margin-top: 0;
+  text-align: center;
+}
+
+.curved-card-add-btn:hover {
+  background-color: var(--color-accent-blue);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(30, 61, 89, 0.2);
+}
+
+.curved-card-add-btn:active {
+  transform: scale(0.97);
+}
+
+/* -------------------------------------------------------------
+ * TEMPORARY CANDLES PAGE THEME OVERRIDES (Product 0: Rainbow Drift Pink #e9b7ce)
+ * ------------------------------------------------------------- */
+.theme-candles-p0 .bottom-nav {
+  background-color: #e9b7ce !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+  box-shadow: 0 10px 30px rgba(233, 183, 206, 0.3) !important;
+}
+
+.theme-candles-p0 .nav-item {
+  color: rgba(30, 61, 89, 0.7) !important;
+}
+
+.theme-candles-p0 .nav-item.active {
+  background-color: var(--color-white) !important;
+  color: #e9b7ce !important;
+  box-shadow: 0 4px 12px rgba(233, 183, 206, 0.2) !important;
+}
+
+.theme-candles-p0 .nav-item.active .nav-icon-img {
+  filter: invert(79%) sepia(21%) saturate(580%) hue-rotate(295deg) brightness(95%) contrast(92%) !important;
+}
+
+.theme-candles-p0 .hex-action-btn {
+  background-color: #e9b7ce !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.theme-candles-p0 .hex-action-btn:hover {
+  background-color: var(--color-white) !important;
+}
+
+.theme-candles-p0 .hex-action-btn:hover .login-icon-img {
+  filter: invert(79%) sepia(21%) saturate(580%) hue-rotate(295deg) brightness(95%) contrast(92%) !important;
+}
+
+.theme-candles-p0 .nav-arrow-btn {
+  background-color: #e9b7ce !important;
+  border-color: rgba(0, 0, 0, 0.03) !important;
+  color: var(--color-white) !important;
+}
+
+.theme-candles-p0 .nav-arrow-btn:hover {
+  background-color: var(--color-white) !important;
+  color: #e9b7ce !important;
+  border-color: #e9b7ce !important;
+}
+
+.theme-candles-p0 .curved-card-add-btn {
+  background-color: #e9b7ce !important;
+  color: var(--color-white) !important;
+  box-shadow: 0 4px 12px rgba(233, 183, 206, 0.35) !important;
+}
+
+.theme-candles-p0 .curved-card-add-btn:hover {
+  background-color: var(--color-white) !important;
+  color: #e9b7ce !important;
+  border: 1px solid #e9b7ce !important;
+  box-shadow: 0 8px 20px rgba(233, 183, 206, 0.45) !important;
+}
+
+/* -------------------------------------------------------------
+ * TEMPORARY CANDLES PAGE THEME OVERRIDES (Product 1: Golden Sandalwood #a3704c)
+ * ------------------------------------------------------------- */
+.theme-candles-p1 .bottom-nav {
+  background-color: #a3704c !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+  box-shadow: 0 10px 30px rgba(163, 112, 76, 0.3) !important;
+}
+
+.theme-candles-p1 .nav-item {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.theme-candles-p1 .nav-item.active {
+  background-color: var(--color-white) !important;
+  color: #a3704c !important;
+  box-shadow: 0 4px 12px rgba(163, 112, 76, 0.2) !important;
+}
+
+.theme-candles-p1 .nav-item.active .nav-icon-img {
+  filter: invert(56%) sepia(100%) saturate(137%) hue-rotate(342deg) brightness(71%) contrast(144%) !important;
+}
+
+.theme-candles-p1 .hex-action-btn {
+  background-color: #a3704c !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.theme-candles-p1 .hex-action-btn:hover {
+  background-color: var(--color-white) !important;
+}
+
+.theme-candles-p1 .hex-action-btn:hover .login-icon-img {
+  filter: invert(56%) sepia(100%) saturate(137%) hue-rotate(342deg) brightness(71%) contrast(144%) !important;
+}
+
+.theme-candles-p1 .nav-arrow-btn {
+  background-color: #a3704c !important;
+  border-color: rgba(0, 0, 0, 0.03) !important;
+  color: var(--color-white) !important;
+}
+
+.theme-candles-p1 .nav-arrow-btn:hover {
+  background-color: var(--color-white) !important;
+  color: #a3704c !important;
+  border-color: #a3704c !important;
+}
+
+.theme-candles-p1 .curved-card-add-btn {
+  background-color: #a3704c !important;
+  color: var(--color-white) !important;
+  box-shadow: 0 4px 12px rgba(163, 112, 76, 0.35) !important;
+}
+
+.theme-candles-p1 .curved-card-add-btn:hover {
+  background-color: var(--color-white) !important;
+  color: #a3704c !important;
+  border: 1px solid #a3704c !important;
+  box-shadow: 0 8px 20px rgba(163, 112, 76, 0.45) !important;
+}
+
+/* -------------------------------------------------------------
+ * TEMPORARY CANDLES PAGE THEME OVERRIDES (Product 2: Moon Petals Cream Yellow #ffefc1 - High Contrast)
+ * ------------------------------------------------------------- */
+.theme-candles-p2 .bottom-nav {
+  background-color: #ffefc1 !important;
+  border-color: rgba(30, 61, 89, 0.15) !important;
+  box-shadow: 0 10px 30px rgba(255, 239, 193, 0.35) !important;
+}
+
+.theme-candles-p2 .nav-item {
+  color: rgba(30, 61, 89, 0.65) !important; /* dark blue text for active visibility */
+}
+
+.theme-candles-p2 .nav-item .nav-icon-img {
+  filter: invert(21%) sepia(31%) saturate(2200%) hue-rotate(185deg) brightness(95%) contrast(90%) !important;
+  opacity: 0.65 !important;
+}
+
+.theme-candles-p2 .nav-item.active {
+  background-color: var(--color-white) !important;
+  color: #1e3d59 !important; /* dark blue for high contrast on white */
+  box-shadow: 0 4px 12px rgba(255, 239, 193, 0.25) !important;
+}
+
+.theme-candles-p2 .nav-item.active .nav-icon-img {
+  filter: invert(21%) sepia(31%) saturate(2200%) hue-rotate(185deg) brightness(95%) contrast(90%) !important;
+  opacity: 1 !important;
+}
+
+.theme-candles-p2 .hex-action-btn {
+  background-color: #ffefc1 !important;
+  border-color: rgba(30, 61, 89, 0.15) !important;
+}
+
+.theme-candles-p2 .hex-action-btn .login-icon-img {
+  filter: invert(21%) sepia(31%) saturate(2200%) hue-rotate(185deg) brightness(95%) contrast(90%) !important;
+}
+
+.theme-candles-p2 .hex-action-btn:hover {
+  background-color: var(--color-white) !important;
+}
+
+.theme-candles-p2 .hex-action-btn:hover .login-icon-img {
+  filter: invert(21%) sepia(31%) saturate(2200%) hue-rotate(185deg) brightness(95%) contrast(90%) !important;
+}
+
+.theme-candles-p2 .nav-arrow-btn {
+  background-color: #ffefc1 !important;
+  border-color: rgba(30, 61, 89, 0.1) !important;
+  color: #1e3d59 !important; /* Dark text for contrast */
+}
+
+.theme-candles-p2 .nav-arrow-btn:hover {
+  background-color: var(--color-white) !important;
+  color: #1e3d59 !important;
+  border-color: #ffefc1 !important;
+}
+
+.theme-candles-p2 .curved-card-add-btn {
+  background-color: #ffefc1 !important;
+  color: #1e3d59 !important; /* Dark text for contrast */
+  box-shadow: 0 4px 12px rgba(255, 239, 193, 0.45) !important;
+}
+
+.theme-candles-p2 .curved-card-add-btn:hover {
+  background-color: var(--color-white) !important;
+  color: #1e3d59 !important;
+  border: 1px solid #ffefc1 !important;
+  box-shadow: 0 8px 20px rgba(255, 239, 193, 0.55) !important;
+}
+
+/* -------------------------------------------------------------
+ * TEMPORARY CANDLES PAGE THEME OVERRIDES (Product 3: Forest Rose #8c584a)
+ * ------------------------------------------------------------- */
+.theme-candles-p3 .bottom-nav {
+  background-color: #8c584a !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+  box-shadow: 0 10px 30px rgba(140, 88, 74, 0.3) !important;
+}
+
+.theme-candles-p3 .nav-item {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.theme-candles-p3 .nav-item.active {
+  background-color: var(--color-white) !important;
+  color: #8c584a !important;
+  box-shadow: 0 4px 12px rgba(140, 88, 74, 0.2) !important;
+}
+
+.theme-candles-p3 .nav-item.active .nav-icon-img {
+  filter: invert(58%) sepia(20%) saturate(733%) hue-rotate(326deg) brightness(66%) contrast(111%) !important;
+}
+
+.theme-candles-p3 .hex-action-btn {
+  background-color: #8c584a !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.theme-candles-p3 .hex-action-btn:hover {
+  background-color: var(--color-white) !important;
+}
+
+.theme-candles-p3 .hex-action-btn:hover .login-icon-img {
+  filter: invert(58%) sepia(20%) saturate(733%) hue-rotate(326deg) brightness(66%) contrast(111%) !important;
+}
+
+.theme-candles-p3 .nav-arrow-btn {
+  background-color: #8c584a !important;
+  border-color: rgba(0, 0, 0, 0.03) !important;
+  color: var(--color-white) !important;
+}
+
+.theme-candles-p3 .nav-arrow-btn:hover {
+  background-color: var(--color-white) !important;
+  color: #8c584a !important;
+  border-color: #8c584a !important;
+}
+
+.theme-candles-p3 .curved-card-add-btn {
+  background-color: #8c584a !important;
+  color: var(--color-white) !important;
+  box-shadow: 0 4px 12px rgba(140, 88, 74, 0.35) !important;
+}
+
+.theme-candles-p3 .curved-card-add-btn:hover {
+  background-color: var(--color-white) !important;
+  color: #8c584a !important;
+  border: 1px solid #8c584a !important;
+  box-shadow: 0 8px 20px rgba(140, 88, 74, 0.45) !important;
+}
+
+/* -------------------------------------------------------------
+ * TEMPORARY CANDLES PAGE THEME OVERRIDES (Product 4: Lavender Dream #6d51a5)
+ * ------------------------------------------------------------- */
+.theme-candles-p4 .bottom-nav {
+  background-color: #6d51a5 !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+  box-shadow: 0 10px 30px rgba(109, 81, 165, 0.3) !important;
+}
+
+.theme-candles-p4 .nav-item {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.theme-candles-p4 .nav-item.active {
+  background-color: var(--color-white) !important;
+  color: #6d51a5 !important;
+  box-shadow: 0 4px 12px rgba(109, 81, 165, 0.2) !important;
+}
+
+.theme-candles-p4 .nav-item.active .nav-icon-img {
+  filter: invert(38%) sepia(21%) saturate(2225%) hue-rotate(220deg) brightness(91%) contrast(85%) !important;
+}
+
+.theme-candles-p4 .hex-action-btn {
+  background-color: #6d51a5 !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.theme-candles-p4 .hex-action-btn:hover {
+  background-color: var(--color-white) !important;
+}
+
+.theme-candles-p4 .hex-action-btn:hover .login-icon-img {
+  filter: invert(38%) sepia(21%) saturate(2225%) hue-rotate(220deg) brightness(91%) contrast(85%) !important;
+}
+
+.theme-candles-p4 .nav-arrow-btn {
+  background-color: #6d51a5 !important;
+  border-color: rgba(0, 0, 0, 0.03) !important;
+  color: var(--color-white) !important;
+}
+
+.theme-candles-p4 .nav-arrow-btn:hover {
+  background-color: var(--color-white) !important;
+  color: #6d51a5 !important;
+  border-color: #6d51a5 !important;
+}
+
+.theme-candles-p4 .curved-card-add-btn {
+  background-color: #6d51a5 !important;
+  color: var(--color-white) !important;
+  box-shadow: 0 4px 12px rgba(109, 81, 165, 0.35) !important;
+}
+
+.theme-candles-p4 .curved-card-add-btn:hover {
+  background-color: var(--color-white) !important;
+  color: #6d51a5 !important;
+  border: 1px solid #6d51a5 !important;
+  box-shadow: 0 8px 20px rgba(109, 81, 165, 0.45) !important;
+}
+
+/* -------------------------------------------------------------
+ * TEMPORARY CANDLES PAGE THEME OVERRIDES (Product 5: Amber & Ash #9c5a3c)
+ * ------------------------------------------------------------- */
+.theme-candles-p5 .bottom-nav {
+  background-color: #9c5a3c !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+  box-shadow: 0 10px 30px rgba(156, 90, 60, 0.3) !important;
+}
+
+.theme-candles-p5 .nav-item {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.theme-candles-p5 .nav-item.active {
+  background-color: var(--color-white) !important;
+  color: #9c5a3c !important;
+  box-shadow: 0 4px 12px rgba(156, 90, 60, 0.2) !important;
+}
+
+.theme-candles-p5 .nav-item.active .nav-icon-img {
+  filter: invert(69%) sepia(47%) saturate(268%) hue-rotate(334deg) brightness(58%) contrast(172%) !important;
+}
+
+.theme-candles-p5 .hex-action-btn {
+  background-color: #9c5a3c !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.theme-candles-p5 .hex-action-btn:hover {
+  background-color: var(--color-white) !important;
+}
+
+.theme-candles-p5 .hex-action-btn:hover .login-icon-img {
+  filter: invert(69%) sepia(47%) saturate(268%) hue-rotate(334deg) brightness(58%) contrast(172%) !important;
+}
+
+.theme-candles-p5 .nav-arrow-btn {
+  background-color: #9c5a3c !important;
+  border-color: rgba(0, 0, 0, 0.03) !important;
+  color: var(--color-white) !important;
+}
+
+.theme-candles-p5 .nav-arrow-btn:hover {
+  background-color: var(--color-white) !important;
+  color: #9c5a3c !important;
+  border-color: #9c5a3c !important;
+}
+
+.theme-candles-p5 .curved-card-add-btn {
+  background-color: #9c5a3c !important;
+  color: var(--color-white) !important;
+  box-shadow: 0 4px 12px rgba(156, 90, 60, 0.35) !important;
+}
+
+.theme-candles-p5 .curved-card-add-btn:hover {
+  background-color: var(--color-white) !important;
+  color: #9c5a3c !important;
+  border: 1px solid #9c5a3c !important;
+  box-shadow: 0 8px 20px rgba(156, 90, 60, 0.45) !important;
+}
+
+/* -------------------------------------------------------------
+ * TEMPORARY CANDLES PAGE THEME OVERRIDES (Product 6: Ice Match #4a9e48)
+ * ------------------------------------------------------------- */
+.theme-candles-p6 .bottom-nav {
+  background-color: #4a9e48 !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+  box-shadow: 0 10px 30px rgba(74, 158, 72, 0.3) !important;
+}
+
+.theme-candles-p6 .nav-item {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.theme-candles-p6 .nav-item.active {
+  background-color: var(--color-white) !important;
+  color: #4a9e48 !important;
+  box-shadow: 0 4px 12px rgba(74, 158, 72, 0.2) !important;
+}
+
+.theme-candles-p6 .nav-item.active .nav-icon-img {
+  filter: invert(56%) sepia(35%) saturate(830%) hue-rotate(74deg) brightness(97%) contrast(87%) !important;
+}
+
+.theme-candles-p6 .hex-action-btn {
+  background-color: #4a9e48 !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.theme-candles-p6 .hex-action-btn:hover {
+  background-color: var(--color-white) !important;
+}
+
+.theme-candles-p6 .hex-action-btn:hover .login-icon-img {
+  filter: invert(56%) sepia(35%) saturate(830%) hue-rotate(74deg) brightness(97%) contrast(87%) !important;
+}
+
+.theme-candles-p6 .nav-arrow-btn {
+  background-color: #4a9e48 !important;
+  border-color: rgba(0, 0, 0, 0.03) !important;
+  color: var(--color-white) !important;
+}
+
+.theme-candles-p6 .nav-arrow-btn:hover {
+  background-color: var(--color-white) !important;
+  color: #4a9e48 !important;
+  border-color: #4a9e48 !important;
+}
+
+.theme-candles-p6 .curved-card-add-btn {
+  background-color: #4a9e48 !important;
+  color: var(--color-white) !important;
+  box-shadow: 0 4px 12px rgba(74, 158, 72, 0.35) !important;
+}
+
+.theme-candles-p6 .curved-card-add-btn:hover {
+  background-color: var(--color-white) !important;
+  color: #4a9e48 !important;
+  border: 1px solid #4a9e48 !important;
+  box-shadow: 0 8px 20px rgba(74, 158, 72, 0.45) !important;
+}
+
+/* -------------------------------------------------------------
+ * TEMPORARY SOAPS PAGE THEME OVERRIDES (Light Blue Gradient #a0c4ff to #c7d2fe)
+ * ------------------------------------------------------------- */
+.theme-soap .bottom-nav {
+  background: linear-gradient(135deg, #a0c4ff 0%, #c7d2fe 100%) !important;
+  border-color: rgba(30, 61, 89, 0.15) !important;
+  box-shadow: 0 10px 30px rgba(160, 196, 255, 0.35) !important;
+}
+
+.theme-soap .nav-item {
+  color: rgba(30, 61, 89, 0.65) !important; /* dark blue text for inactive items */
+}
+
+.theme-soap .nav-item .nav-icon-img {
+  filter: invert(21%) sepia(31%) saturate(2200%) hue-rotate(185deg) brightness(95%) contrast(90%) !important;
+  opacity: 0.65 !important;
+}
+
+.theme-soap .nav-item.active {
+  background-color: var(--color-white) !important;
+  color: #1e3d59 !important; /* dark blue for high contrast active text */
+  box-shadow: 0 4px 12px rgba(160, 196, 255, 0.25) !important;
+}
+
+.theme-soap .nav-item.active .nav-icon-img {
+  filter: invert(21%) sepia(31%) saturate(2200%) hue-rotate(185deg) brightness(95%) contrast(90%) !important;
+  opacity: 1 !important;
+}
+
+.theme-soap .hex-action-btn {
+  background: linear-gradient(135deg, #a0c4ff 0%, #c7d2fe 100%) !important;
+  border-color: rgba(30, 61, 89, 0.15) !important;
+}
+
+.theme-soap .hex-action-btn .login-icon-img {
+  filter: invert(21%) sepia(31%) saturate(2200%) hue-rotate(185deg) brightness(95%) contrast(90%) !important;
+}
+
+.theme-soap .hex-action-btn:hover {
+  background: var(--color-white) !important;
+}
+
+.theme-soap .hex-action-btn:hover .login-icon-img {
+  filter: invert(21%) sepia(31%) saturate(2200%) hue-rotate(185deg) brightness(95%) contrast(90%) !important;
+}
+
+/* -------------------------------------------------------------
+ * Native Mobile Viewports Configuration
+ * ------------------------------------------------------------- */
+@media (max-width: 480px) {
+  body {
+    background-color: var(--color-bg-light);
+  }
+  
+  .desktop-bg {
+    display: none;
+  }
+  
+  .phone-frame {
+    width: 100vw;
+    height: 100vh;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  
+  .phone-notch {
+    display: none;
+  }
+  
+  .phone-status-bar {
+    display: none;
+  }
+  
+  .app-header {
+    padding-top: 35px;
+    height: 80px;
+  }
+  
+  .catalog-header {
+    padding-top: 90px;
+  }
+}
