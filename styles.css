@@ -119,6 +119,10 @@ body {
   background: var(--color-bg-light);
   display: flex;
   flex-direction: column;
+  
+  /* Auto-scale layout on desktop to fit smaller viewport heights */
+  transform-origin: center center;
+  transform: scale(min(1, calc((100vh - 40px) / 864)));
 }
 
 .phone-frame::after {
@@ -2287,6 +2291,7 @@ body {
     border: none;
     border-radius: 0;
     box-shadow: none;
+    transform: none !important;
   }
   
   .phone-notch {
