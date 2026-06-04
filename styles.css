@@ -34,11 +34,16 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+html, body {
+  height: 100%;
+}
+
 body {
   background-color: #f0f4f8;
   color: var(--color-text-dark);
   font-family: var(--font-sans);
   min-height: 100vh;
+  min-height: 100dvh;
   overflow: hidden;
   display: flex;
   justify-content: center;
@@ -2279,6 +2284,9 @@ body {
 @media (max-width: 480px) {
   body {
     background-color: var(--color-bg-light);
+    height: 100dvh;
+    height: 100%;
+    overflow: hidden;
   }
   
   .desktop-bg {
@@ -2287,7 +2295,8 @@ body {
   
   .phone-frame {
     width: 100vw;
-    height: 100vh;
+    height: 100dvh;
+    height: 100%;
     border: none;
     border-radius: 0;
     box-shadow: none;
